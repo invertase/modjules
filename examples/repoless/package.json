@@ -13,7 +13,7 @@
   "author": "",
   "license": "ISC",
   "dependencies": {
-    "modjules": "*",
+    "modjules": "workspace:*",
     "niftty": "^0.1.3"
   }
 }

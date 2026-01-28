@@ -12,7 +12,7 @@
   "author": "",
   "license": "ISC",
   "dependencies": {
-    "modjules": "*",
+    "modjules": "workspace:*",
     "tsx": "latest",
     "typescript": "latest"
   }

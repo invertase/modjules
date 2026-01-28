@@ -10,8 +10,8 @@
   },
   "dependencies": {
     "express": "^4.18.2",
-    "modjules": "file:../..",
-    "@modjules/server": "*"
+    "modjules": "workspace:*",
+    "@modjules/server": "workspace:*"
   },
   "devDependencies": {
     "@types/bun": "latest",
