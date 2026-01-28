@@ -11,7 +11,7 @@
     "@hono/node-server": "^1.8.0",
     "dotenv": "^16.4.0",
     "hono": "^4.0.0",
-    "modjules": "*"
+    "modjules": "workspace:*"
   },
   "devDependencies": {
     "@types/node": "^20.11.0",

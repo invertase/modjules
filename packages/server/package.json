@@ -51,14 +51,14 @@
   "author": "",
   "license": "ISC",
   "dependencies": {
-    "modjules": "0.4.1",
-    "@modjules/auth": "*"
+    "modjules": "workspace:*",
+    "@modjules/auth": "workspace:*"
   },
   "peerDependencies": {
-    "@modjules/firebase": "*"
+    "@modjules/firebase": "workspace:*"
   },
   "devDependencies": {
-    "@modjules/firebase": "*"
+    "@modjules/firebase": "workspace:*"
   },
   "peerDependenciesMeta": {
     "@modjules/firebase": {

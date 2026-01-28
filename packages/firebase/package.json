@@ -19,7 +19,7 @@
     }
   },
   "dependencies": {
-    "@modjules/auth": "*"
+    "@modjules/auth": "workspace:*"
   },
   "scripts": {
     "build": "tsc",

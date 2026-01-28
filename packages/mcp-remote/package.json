@@ -14,7 +14,7 @@
     "dist"
   ],
   "peerDependencies": {
-    "modjules": "*"
+    "modjules": "workspace:*"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.25.1",
