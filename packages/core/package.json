@@ -14,10 +14,102 @@
       "types": "./dist/browser.d.ts",
       "import": "./dist/browser.mjs"
     },
+    "./core": {
+      "types": "./dist/core.d.ts",
+      "import": "./dist/core.mjs"
+    },
+    "./client": {
+      "types": "./dist/client/index.d.ts",
+      "import": "./dist/client/index.mjs"
+    },
+    "./next-js": {
+      "types": "./dist/frameworks/next-js.d.ts",
+      "import": "./dist/frameworks/next-js.mjs"
+    },
+    "./astro": {
+      "types": "./dist/frameworks/astro.d.ts",
+      "import": "./dist/frameworks/astro.mjs"
+    },
+    "./nuxt": {
+      "types": "./dist/frameworks/nuxt.d.ts",
+      "import": "./dist/frameworks/nuxt.mjs"
+    },
+    "./solid-start": {
+      "types": "./dist/frameworks/solid-start.d.ts",
+      "import": "./dist/frameworks/solid-start.mjs"
+    },
+    "./tanstack-start": {
+      "types": "./dist/frameworks/tanstack-start.d.ts",
+      "import": "./dist/frameworks/tanstack-start.mjs"
+    },
+    "./svelte-kit": {
+      "types": "./dist/frameworks/svelte-kit.d.ts",
+      "import": "./dist/frameworks/svelte-kit.mjs"
+    },
+    "./node": {
+      "types": "./dist/frameworks/node.d.ts",
+      "import": "./dist/frameworks/node.mjs"
+    },
+    "./react": {
+      "types": "./dist/ui/react/index.d.ts",
+      "import": "./dist/ui/react/index.mjs"
+    },
+    "./tanstack-query-react": {
+      "types": "./dist/ui/tanstack-query-react/index.d.ts",
+      "import": "./dist/ui/tanstack-query-react/index.mjs"
+    },
     "./types": {
       "types": "./dist/types.d.ts"
     },
     "./package.json": "./package.json"
+  },
+  "peerDependencies": {
+    "react": "^18.0.0",
+    "@tanstack/react-query": "^5.0.0",
+    "next": "^16.0.0",
+    "astro": "^4.0.0",
+    "nuxt": "^3.0.0",
+    "@solidjs/start": "^1.0.0",
+    "@tanstack/react-router": "^1.0.0",
+    "@sveltejs/kit": "^2.0.0",
+    "hono": "^4.0.0",
+    "fastify": "^5.0.0",
+    "express": "^4.0.0"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    },
+    "@tanstack/react-query": {
+      "optional": true
+    },
+    "next": {
+      "optional": true
+    },
+    "astro": {
+      "optional": true
+    },
+    "nuxt": {
+      "optional": true
+    },
+    "@solidjs/start": {
+      "optional": true
+    },
+    "@tanstack/react-router": {
+      "optional": true
+    },
+    "@sveltejs/kit": {
+      "optional": true
+    },
+    "hono": {
+      "optional": true
+    },
+    "fastify": {
+      "optional": true
+    },
+    "express": {
+      "optional": true
+    }
   },
   "files": [
     "dist/",
@@ -38,7 +130,9 @@
   "author": "",
   "license": "ISC",
   "dependencies": {
+    "better-call": "^0.0.2-beta.2",
     "idb": "^8.0.3",
+    "std-env": "^3.5.0",
     "yaml": "^2.8.2",
     "zod": "^3.24.1"
   },
