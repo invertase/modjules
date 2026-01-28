@@ -21,6 +21,9 @@ import type { JulesInstance } from '../jules-factory.js';
  * });
  * ```
  */
-export function julesHonoHandler(req: Request, jules: JulesInstance): Promise<Response> {
+export function julesHonoHandler(
+  req: Request,
+  jules: JulesInstance,
+): Promise<Response> {
   return jules.handler(req);
 }
