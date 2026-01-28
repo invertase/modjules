@@ -1,0 +1,189 @@
+{
+  "name": "modjules",
+  "version": "0.5.0",
+  "type": "module",
+  "description": "The modular SDK for Jules.",
+  "repository": "davideast/modjules",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.cts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.cts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./core": {
+      "types": "./dist/core/index.d.cts",
+      "import": "./dist/core/index.js",
+      "require": "./dist/core/index.cjs"
+    },
+    "./client": {
+      "types": "./dist/client/index.d.cts",
+      "import": "./dist/client/index.js",
+      "require": "./dist/client/index.cjs"
+    },
+    "./next-js": {
+      "types": "./dist/next-js/index.d.cts",
+      "import": "./dist/next-js/index.js",
+      "require": "./dist/next-js/index.cjs"
+    },
+    "./astro": {
+      "types": "./dist/astro/index.d.cts",
+      "import": "./dist/astro/index.js",
+      "require": "./dist/astro/index.cjs"
+    },
+    "./nuxt": {
+      "types": "./dist/nuxt/index.d.cts",
+      "import": "./dist/nuxt/index.js",
+      "require": "./dist/nuxt/index.cjs"
+    },
+    "./solid-start": {
+      "types": "./dist/solid-start/index.d.cts",
+      "import": "./dist/solid-start/index.js",
+      "require": "./dist/solid-start/index.cjs"
+    },
+    "./tanstack-start": {
+      "types": "./dist/tanstack-start/index.d.cts",
+      "import": "./dist/tanstack-start/index.js",
+      "require": "./dist/tanstack-start/index.cjs"
+    },
+    "./svelte-kit": {
+      "types": "./dist/svelte-kit/index.d.cts",
+      "import": "./dist/svelte-kit/index.js",
+      "require": "./dist/svelte-kit/index.cjs"
+    },
+    "./node": {
+      "types": "./dist/node/index.d.cts",
+      "import": "./dist/node/index.js",
+      "require": "./dist/node/index.cjs"
+    },
+    "./react": {
+      "types": "./dist/react/index.d.cts",
+      "import": "./dist/react/index.js",
+      "require": "./dist/react/index.cjs"
+    },
+    "./firebase": {
+      "types": "./dist/firebase/index.d.cts",
+      "import": "./dist/firebase/index.js",
+      "require": "./dist/firebase/index.cjs"
+    },
+    "./firestore": {
+      "types": "./dist/firebase/firestore.d.cts",
+      "import": "./dist/firebase/firestore.js",
+      "require": "./dist/firebase/firestore.cjs"
+    }
+  },
+  "files": [
+    "dist/",
+    "src/",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "zshy",
+    "test": "vitest --exclude tests/storage/browser.test.ts",
+    "type-check": "tsc --noEmit"
+  },
+  "zshy": {
+    "exports": {
+      ".": "./src/index.ts",
+      "./core": "./src/core/index.ts",
+      "./client": "./src/client/index.ts",
+      "./next-js": "./src/next-js/index.ts",
+      "./astro": "./src/astro/index.ts",
+      "./nuxt": "./src/nuxt/index.ts",
+      "./solid-start": "./src/solid-start/index.ts",
+      "./tanstack-start": "./src/tanstack-start/index.ts",
+      "./svelte-kit": "./src/svelte-kit/index.ts",
+      "./node": "./src/node/index.ts",
+      "./react": "./src/react/index.ts",
+      "./firebase": "./src/firebase/index.ts",
+      "./firestore": "./src/firebase/firestore.ts"
+    }
+  },
+  "keywords": [
+    "jules",
+    "ai",
+    "agent",
+    "sdk",
+    "developer-tools"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "better-call": "^1.2.0",
+    "std-env": "^3.10.0",
+    "idb": "^8.0.3",
+    "yaml": "^2.8.2",
+    "zod": "^3.24.1"
+  },
+  "peerDependencies": {
+    "next": ">=13.0.0",
+    "astro": ">=2.0.0",
+    "h3": ">=1.0.0",
+    "express": ">=4.0.0",
+    "fastify": ">=4.0.0",
+    "hono": ">=3.0.0",
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0",
+    "@tanstack/react-query": ">=5.0.0",
+    "firebase-admin": ">=11.0.0",
+    "firebase": ">=10.0.0",
+    "@supabase/supabase-js": ">=2.0.0"
+  },
+  "peerDependenciesMeta": {
+    "next": {
+      "optional": true
+    },
+    "astro": {
+      "optional": true
+    },
+    "h3": {
+      "optional": true
+    },
+    "express": {
+      "optional": true
+    },
+    "fastify": {
+      "optional": true
+    },
+    "hono": {
+      "optional": true
+    },
+    "react": {
+      "optional": true
+    },
+    "react-dom": {
+      "optional": true
+    },
+    "@tanstack/react-query": {
+      "optional": true
+    },
+    "firebase-admin": {
+      "optional": true
+    },
+    "firebase": {
+      "optional": true
+    },
+    "@supabase/supabase-js": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "next": "^14.2.0",
+    "astro": "^4.16.0",
+    "h3": "^1.13.0",
+    "express": "^4.21.0",
+    "fastify": "^4.28.0",
+    "hono": "^4.6.0",
+    "react": "^18.3.0",
+    "react-dom": "^18.3.0",
+    "@tanstack/react-query": "^5.62.0",
+    "firebase-admin": "^12.7.0",
+    "firebase": "^10.14.0",
+    "@supabase/supabase-js": "^2.47.0",
+    "typescript": "^5.7.2",
+    "zshy": "^0.7.0",
+    "vitest": "^3.2.4"
+  }
+}
