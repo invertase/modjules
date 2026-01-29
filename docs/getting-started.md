@@ -11,6 +11,30 @@ npm install modjules
 export JULES_API_KEY=<your-api-key>
 ```
 
+## Initialization
+
+The easiest way to use modjules is via the pre-initialized `jules` object.
+
+```typescript
+import { jules } from 'modjules';
+```
+
+For more control, or when building a proxy for your frontend, use `createJules`:
+
+```typescript
+import { createJules } from 'modjules';
+
+const jules = createJules({
+  apiKey: process.env.JULES_API_KEY,
+});
+
+// Access the SDK instance
+const sdk = jules.api;
+
+// Plug the handler into your backend
+export const POST = (req) => jules.handler(req);
+```
+
 ## Your First Session
 
 Create a file named `index.ts` and add the following code. This example starts a new session to refactor some code in a GitHub repository and streams the progress to your console.
@@ -64,36 +88,38 @@ const myRepo = await jules.sources.get({ github: 'your-org/your-repo' });
 
 This is a critical first step for any orchestration script. You can use it to find a target repository before creating a session to work on it.
 
-## Two Ways to Use modjules
+## Three Ways to Use modjules
 
-Now that you've seen the basics, it's important to understand the two main ways to create sessions, which are designed for different use cases.
+Now that you've seen the basics, it's important to understand the different ways to use the modular SDK.
 
-### Automated Runs (`jules.run`)
+### 1. Pure SDK (`modjules/core`)
 
-Use this for "fire-and-forget" tasks where you don't need to provide feedback. It's perfect for CI scripts and automated workflows.
+Best for server-side scripts or CLI tools where you have direct access to API keys.
 
 ```typescript
-const result = await jules.run({
-  prompt: 'Update all dependencies to their latest versions.',
-  source: { github: 'your-org/your-repo', branch: 'develop' },
-  autoPr: true,
-});
+import { Jules } from 'modjules/core';
+const sdk = new Jules({ apiKey: '...' });
+```
+
+### 2. Framework Handlers (`modjules/next-js`, `modjules/astro`, etc.)
+
+Best for building applications with meta-frameworks where you want to proxy Jules requests through your own backend.
+
+```typescript
+import { julesNextJsHandler } from 'modjules/next-js';
+import { jules } from '~/jules';
+
+export const { GET, POST } = julesNextJsHandler(jules);
+```
+
+### 3. Client SDK (`modjules/client`, `modjules/react`)
+
+Best for the frontend of your application, communicating via your Jules proxy.
+
+```typescript
+import { createJulesClient } from 'modjules/client';
+const client = createJulesClient({ baseUrl: '/api/jules' });
 ```
 
 **[Dive deeper into Automated Runs &raquo;](./automated-runs.md)**
-
-### Interactive Sessions (`jules.session`)
-
-Use this when you want to observe, guide, or interact with the agent. It returns a `SessionClient` for building conversational, human-in-the-loop applications.
-
-```typescript
-const session = await jules.session({
-  prompt: 'First, show me a plan for the refactor.',
-  source: { github: 'your-org/your-repo', branch: 'feature-branch' },
-});
-
-await session.waitFor('awaitingPlanApproval');
-await session.approve();
-```
-
 **[Dive deeper into Interactive Sessions &raquo;](./interactive-sessions.md)**

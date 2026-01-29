@@ -1,0 +1,8 @@
+{
+  "name": "example-solid-start",
+  "type": "module",
+  "dependencies": {
+    "solid-start": "^0.3.11",
+    "modjules": "workspace:*"
+  }
+}

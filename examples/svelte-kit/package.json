@@ -1,0 +1,8 @@
+{
+  "name": "example-svelte-kit",
+  "type": "module",
+  "dependencies": {
+    "@sveltejs/kit": "^2.16.1",
+    "modjules": "workspace:*"
+  }
+}
